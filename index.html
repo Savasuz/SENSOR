@@ -91,7 +91,6 @@
   .settings-animation:empty{display:none}
   .settings.animation-ready .settings-icon{visibility:hidden}
 
-  #gradientLoader{position:fixed;top:calc(78px + var(--safe-top));left:50%;transform:translateX(-50%);width:94px;height:94px;visibility:hidden;z-index:29;pointer-events:none;background:transparent;}
   #status{
     position:fixed;
     top:calc(8px + var(--safe-top));
@@ -1015,7 +1014,29 @@
   button.btn,button.rules-close,button.id-action,button.download-action,.aviator-modal a{background:linear-gradient(115deg,#8943cb,#af3f94)!important;border-color:#cd8bf0!important;box-shadow:0 6px 20px #9a46ea33}
   .game{border-radius:22px}
   .num,.game-title{color:#f4dcff}
-  @media(max-height:620px){.panel-heading,.panel-actions{margin:10px auto}#menuScreen{padding-top:calc(76px + var(--safe-top));padding-bottom:calc(12px + var(--safe-bottom))}.card{height:66px}}
+  @media(max-width:380px),(max-height:710px){
+    #menuScreen,.game-wrap{padding:calc(76px + var(--safe-top)) max(12px,var(--safe-right)) calc(12px + var(--safe-bottom)) max(12px,var(--safe-left))}
+    .panel-heading{margin:0 auto 15px;min-height:40px}
+    .title{font-size:clamp(24px,7.6vw,30px)}
+    .grid{gap:8px}
+    .card,.card:hover{height:clamp(60px,11.5vh,85px);height:clamp(60px,11.5dvh,85px);border-radius:15px}
+    .card .card-label{font-size:clamp(15px,4.4vw,17px);padding:0 10px}
+    .card::after{margin-right:14px}
+    .panel-actions{margin-top:16px}
+    button.aviator-bottom-btn{height:44px;width:138px}
+    .game{min-height:440px;min-height:clamp(420px,calc(100dvh - 88px - var(--safe-top) - var(--safe-bottom)),540px);padding:12px}
+    .top-actions{margin-bottom:6px}
+    .mini-btn{font-size:14px;padding:12px 6px}
+    .game-title{font-size:20px;margin-top:4px}
+    .num-zone{top:0;gap:10px;padding:8px 0}
+    .num-display,.num{min-height:82px;font-size:82px}
+    .tip{font-size:17px;min-height:20px}
+    .result-track{margin:8px 0 2px;gap:4px;grid-template-columns:repeat(5,minmax(0,1fr))}
+    .track-cell img{max-width:100%}
+    .cups{gap:6px;margin:6px 0}
+    .cup{width:min(23vw,76px);height:min(23vw,76px)}
+    .bottom .btn{padding:13px;font-size:16px}
+  }
 </style>
 </head>
 <body>
@@ -1041,7 +1062,6 @@
 </div>
 
 <div id="status"></div>
-<div id="gradientLoader" aria-hidden="true"></div>
 <label class="language-switcher" aria-label="Tilni tanlash">
   <span aria-hidden="true">🌐</span>
   <select id="languageSelect" onchange="setLanguage(this.value)">
@@ -1080,7 +1100,7 @@
     <h2 id="aviatorTitle" style="margin:0 0 18px;text-align:center;color:#f4f8ff">TELEGRAM</h2>
     <button type="button" onclick="openTelegram()" aria-label="Telegram kanal" style="display:block;margin:0 auto 20px;border:0;background:none;padding:0;cursor:pointer"><span id="telegramModalAnimation" style="width:190px;height:110px;display:block;transform:scale(1.4);transform-origin:center;pointer-events:none"></span></button>
     <button class="btn" type="button" onclick="openTelegram()" style="width:100%;margin:0 0 12px">Telegram kanal</button>
-    <a href="https://t.me/Savasuz" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:14px;border-radius:14px;background:#00A8F3;color:#07111f;font-weight:700;text-decoration:none">Admin · @Savasuz</a>
+    <a href="https://t.me/Sensor_777" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:14px;border-radius:14px;background:#00A8F3;color:#07111f;font-weight:700;text-decoration:none">Admin · @Sensor_777</a>
   </div>
 </div>
 
@@ -1389,7 +1409,7 @@
   }
 
   function openTelegram(){
-    window.open("https://t.me/+dNldaicx7Z1lNDhh","_blank","noopener");
+    window.open("https://t.me/+Ih7RCidzRg0yODNi","_blank","noopener");
   }
 
   function ensureRulesAnimations(){
@@ -1444,12 +1464,6 @@
     resumeSceneEffects();
   }
 
-  let gradientLoader = null;
-  if(window.lottie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    gradientLoader = lottie.loadAnimation({container:document.getElementById("gradientLoader"),renderer:"svg",loop:true,autoplay:false,path:"assets/gradient-loader-02.json"});
-    document.addEventListener("visibilitychange",syncGradientLoader);
-    gradientLoader.addEventListener("DOMLoaded",syncGradientLoader);
-  }
   const statusEl = document.getElementById("status");
   const BETWINNER_ID_KEY = "savasV2BetwinnerId";
   const savedBetwinnerId = localStorage.getItem(BETWINNER_ID_KEY) || "";
@@ -1507,13 +1521,7 @@
     betwinnerIdInput.value = betwinnerIdInput.value.replace(/\D/g,"").slice(0,10);
   });
 
-  function syncGradientLoader(){
-    const el=document.getElementById("gradientLoader");
-    el.style.visibility=active && gradientLoader ? "visible" : "hidden";
-    if(gradientLoader){if(active && !document.hidden)gradientLoader.play();else gradientLoader.pause();}
-  }
   function updateStatus(){
-    syncGradientLoader();
     statusEl.setAttribute("aria-label",active ? t("online") : t("offline"));
     if(!statusAnimation || lastStatusState === active) return;
     if(active) statusAnimation.playSegments([0,40],true);
